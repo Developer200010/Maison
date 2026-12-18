@@ -1,0 +1,246 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------
+   Design tokens — "the printed issue"
+   Strictly black and white: white paper, black ink, neutral greys only
+   for secondary text, hairlines and image placeholders. No colour
+   accents, gradients, shadows or radii.
+------------------------------------------------------------------- */
+@theme {
+  --color-paper: #ffffff;
+  --color-paper-deep: #f2f2f2;
+  --color-ink: #000000;
+  --color-ink-soft: #333333;
+  --color-stone: #6b6b6b; /* 5.3:1 on white — passes WCAG AA for text */
+  --color-rule: #e0e0e0;
+
+  --font-display: var(--font-bodoni), "Didot", "Times New Roman", serif;
+  --font-sans: var(--font-instrument), "Helvetica Neue", Arial, sans-serif;
+}
+
+html {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.6;
+  font-feature-settings: "kern", "liga";
+}
+
+::selection {
+  background: var(--color-ink);
+  color: var(--color-paper);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Homepage scroll reveals (components/home/HomeMotion.tsx): hide before first paint so
+   GSAP can fade them in. Skipped when scripts are off or reduced motion is requested. */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .reveal-scope [data-reveal],
+  .reveal-scope [data-reveal-stagger] > * {
+    visibility: hidden;
+  }
+}
+
+/* ------------------------------------------------------------------
+   Type scale — six steps, nothing else.
+------------------------------------------------------------------- */
+@utility t-display {
+  font-family: var(--font-display);
+  font-size: clamp(3.25rem, 7.6vw, 7.5rem);
+  line-height: 0.92;
+  letter-spacing: -0.025em;
+  font-weight: 400;
+}
+
+@utility t-h1 {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 5vw, 4.5rem);
+  line-height: 0.98;
+  letter-spacing: -0.02em;
+  font-weight: 400;
+}
+
+@utility t-h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+  font-weight: 400;
+}
+
+@utility t-h3 {
+  font-family: var(--font-display);
+  font-size: 1.375rem;
+  line-height: 1.2;
+  font-weight: 400;
+}
+
+@utility t-body {
+  font-size: 0.9375rem;
+  line-height: 1.6;
+}
+
+@utility t-label {
+  font-family: var(--font-sans);
+  font-size: 0.6875rem;
+  line-height: 1.4;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+
+/* Page container — generous gutters, 12-column grid lives inside. */
+@utility frame {
+  width: 100%;
+  max-width: 1520px;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4vw, 3.5rem);
+}
+
+/* Buttons — the Zara / SSENSE / COS convention.
+   Primary: solid black block, white uppercase label.
+   Outline: white with a 1px black border, fills black on hover. */
+@utility btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  min-height: 3.25rem;
+  padding: 0 2rem;
+  border: 1px solid var(--color-ink);
+  background: var(--color-ink);
+  color: var(--color-paper);
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+  &:hover {
+    background: var(--color-ink-soft);
+    border-color: var(--color-ink-soft);
+  }
+}
+
+@utility btn-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  min-height: 3.25rem;
+  padding: 0 2rem;
+  border: 1px solid var(--color-ink);
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+  &:hover {
+    background: var(--color-ink);
+    color: var(--color-paper);
+  }
+}
+
+/* Dual-thumb price slider (components/CatalogBrowser.tsx → PriceRange). */
+.range-dual {
+  position: relative;
+  height: 1.25rem;
+}
+.range-dual .range-track,
+.range-dual .range-fill {
+  position: absolute;
+  top: 50%;
+  height: 1px;
+  transform: translateY(-50%);
+}
+.range-dual .range-track {
+  left: 0;
+  right: 0;
+  background: var(--color-rule);
+}
+.range-dual .range-fill {
+  background: var(--color-ink);
+}
+.range-dual input[type="range"] {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  margin: 0;
+  background: transparent;
+  pointer-events: none;
+  appearance: none;
+  -webkit-appearance: none;
+}
+.range-dual input[type="range"]::-webkit-slider-runnable-track {
+  background: transparent;
+}
+.range-dual input[type="range"]::-webkit-slider-thumb {
+  pointer-events: auto;
+  -webkit-appearance: none;
+  width: 1.125rem;
+  height: 1.125rem;
+  border-radius: 50%;
+  background: var(--color-paper);
+  border: 1.5px solid var(--color-ink);
+  cursor: pointer;
+}
+.range-dual input[type="range"]::-moz-range-thumb {
+  pointer-events: auto;
+  width: 1rem;
+  height: 1rem;
+  border-radius: 50%;
+  background: var(--color-paper);
+  border: 1.5px solid var(--color-ink);
+  cursor: pointer;
+}
+.range-dual input[type="range"]:focus-visible::-webkit-slider-thumb {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 2px;
+}
+
+/* Underline that appears instantly on hover — no transition. */
+@utility link-rule {
+  text-decoration-line: underline;
+  text-decoration-color: transparent;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.3em;
+  &:hover {
+    text-decoration-color: currentColor;
+  }
+}
+
+/* Loading placeholder: a soft light band sweeps across until the photo has loaded. */
+.skeleton {
+  background: linear-gradient(100deg, var(--color-paper-deep) 35%, #fff 50%, var(--color-paper-deep) 65%);
+  background-size: 250% 100%;
+  animation: skeleton-sweep 1.3s linear infinite;
+}
+@keyframes skeleton-sweep {
+  from { background-position: 125% 0; }
+  to { background-position: -125% 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .skeleton { animation: none; }
+}

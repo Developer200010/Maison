@@ -1,0 +1,82 @@
+{
+  "output_dir": "../../fashion-assets",
+  "user_agent_contact": "",
+
+  "images_per_category": 250,
+  "images_per_subcategory": 10,
+  "split_by_image_type": true,
+
+  "minimum_width": 1920,
+  "minimum_height": 1920,
+  "resolution_mode": "long_side",
+  "minimum_short_side": 1200,
+  "hd_threshold": 1920,
+  "uhd_threshold": 3840,
+
+  "preferred_aspect_ratio": "1:1",
+  "acceptable_aspect_ratios": ["1:1", "3:4", "4:5"],
+  "strict_aspect": false,
+  "aspect_tolerance": 0.12,
+
+  "formats": ["jpg", "jpeg", "png", "webp"],
+  "max_file_size_mb": 80,
+
+  "duplicate_detection": true,
+  "duplicate_threshold": 6,
+  "resume_downloads": true,
+
+  "download_concurrency": 4,
+  "max_retries": 4,
+  "backoff_base_seconds": 2,
+  "request_timeout_seconds": 30,
+  "max_api_requests": 2000,
+  "max_pages_per_query": 3,
+  "cache_ttl_hours": 24,
+  "flush_every": 20,
+
+  "allowed_licenses": ["cc0", "pdm", "by", "by-sa", "pixabay"],
+
+  "query_templates": {
+    "product-only": [
+      "{qual} {term} flat lay",
+      "{qual} {term} ghost mannequin",
+      "{qual} {term} studio product"
+    ],
+    "model-wearing": [
+      "{who} wearing {term}",
+      "{qual} {term} fashion model"
+    ]
+  },
+
+  "blocklist_terms": ["nude", "naked", "nsfw", "topless", "lingerie", "erotic", "sexy", "porn"],
+  "kids_blocklist_terms": ["swimsuit", "bikini", "underwear", "bath", "bathing", "diaper", "swimwear", "boudoir"],
+
+  "providers": {
+    "pixabay": {
+      "enabled": true,
+      "api_key_env": "PIXABAY_API_KEY",
+      "per_page": 50,
+      "max_requests_per_window": 60,
+      "window_seconds": 60,
+      "max_api_requests": 800
+    },
+    "openverse": {
+      "enabled": true,
+      "client_id_env": "OPENVERSE_CLIENT_ID",
+      "client_secret_env": "OPENVERSE_CLIENT_SECRET",
+      "page_size": 20,
+      "license": "cc0,pdm,by,by-sa",
+      "extra_params": {},
+      "max_requests_per_window": 20,
+      "window_seconds": 60,
+      "max_api_requests": 800
+    },
+    "commons": {
+      "enabled": true,
+      "page_size": 30,
+      "max_requests_per_window": 30,
+      "window_seconds": 60,
+      "max_api_requests": 800
+    }
+  }
+}

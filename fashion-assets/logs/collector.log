@@ -1,0 +1,2 @@
+2026-12-18 21:01:46,433 INFO collector.metadata: Resumed: 0 images, 0 failed/rejected records
+2026-12-18 21:01:46,442 INFO collector.main: Run start: 1 subcategories, providers=['openverse'], dry_run=True, output=C:\Users\91690\Desktop\make-fash\my-app\fashion-assets
