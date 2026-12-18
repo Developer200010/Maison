@@ -1,17 +1,28 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import gsap from "gsap";
 
 /**
  * A muted, looping background video for one cover story.
  *
- * Lazy by design: nothing is downloaded until this slide is active, video mode is on and the
- * hero is on screen. Once fetched, the file stays in memory (and in the browser cache, see
- * next.config.ts headers), so revisiting the slide is instant. The photo underneath shows
- * until the first frame is ready, then the video fades in over it.
+ * In video mode the photo is not rendered at all: the poster is the clip's own first
+ * frame, so the visitor only ever sees the video. All clips start loading once the hero is
+ * on screen (they are small), so switching stories is instant and never flashes a still.
+ * The files are cached for a year (see next.config.ts headers).
  */
-export function HeroVideo({ src, active, paused }: { src: string; poster?: string | null; active: boolean; paused: boolean }) {
+export function HeroVideo({
+  src,
+  poster,
+  active,
+  paused,
+  onReady,
+}: {
+  src: string;
+  poster?: string | null;
+  active: boolean;
+  paused: boolean;
+  onReady?: () => void;
+}) {
   const video = useRef<HTMLVideoElement>(null);
   const [load, setLoad] = useState(false);
   const [onScreen, setOnScreen] = useState(true);
@@ -25,12 +36,14 @@ export function HeroVideo({ src, active, paused }: { src: string; poster?: strin
     return () => io.disconnect();
   }, []);
 
-  // First time it is needed, attach the source.
+  // Attach the source the first time the hero is visible, for every slide, so the next
+  // story is already buffered when it comes in.
   useEffect(() => {
-    if (active && onScreen) setLoad(true);
-  }, [active, onScreen]);
+    if (onScreen) setLoad(true);
+  }, [onScreen]);
 
-  // Play only while active, visible and not paused by the visitor.
+  // Play only while active, visible and not paused. A story that comes back starts at its
+  // first frame, matching the poster.
   useEffect(() => {
     const el = video.current;
     if (!el || !load) return;
@@ -38,25 +51,24 @@ export function HeroVideo({ src, active, paused }: { src: string; poster?: strin
       el.play().catch(() => {});
     } else {
       el.pause();
+      if (!active) el.currentTime = 0;
     }
-    if (!active) gsap.to(el, { autoAlpha: 0, duration: 0.4 });
   }, [active, onScreen, paused, load]);
 
   return (
     <video
       ref={video}
       src={load ? src : undefined}
-      preload="none"
+      poster={poster ?? undefined}
+      preload={load ? "auto" : "none"}
       muted
       loop
       playsInline
       disablePictureInPicture
       aria-hidden="true"
       tabIndex={-1}
-      onPlaying={(e) => {
-        if (active) gsap.to(e.currentTarget, { autoAlpha: 1, duration: 0.6, ease: "power2.out" });
-      }}
-      className="pointer-events-none absolute inset-0 size-full object-cover opacity-0"
+      onLoadedData={onReady}
+      className="pointer-events-none absolute inset-0 size-full object-cover"
     />
   );
 }

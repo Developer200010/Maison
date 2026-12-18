@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
-import { CollapseIcon, ExpandIcon, ImageIcon, PauseIcon, PlayIcon, VideoIcon } from "../Icons";
+import { ArrowLeftIcon, ArrowRightIcon, CollapseIcon, ExpandIcon, ImageIcon, PauseIcon, PlayIcon, VideoIcon } from "../Icons";
 import { HeroVideo } from "./HeroVideo";
 
 gsap.registerPlugin(useGSAP);
@@ -43,11 +43,12 @@ type Mode = "photo" | "video";
 export function HeroCarousel({ slides }: { slides: HeroSlide[] }) {
   const [index, setIndex] = useState(0);
   const [userPaused, setUserPaused] = useState(false);
-  // Starts on photo (server render, and nothing to download); switches to video after mount
-  // unless the visitor asks for reduced motion or has data saver on.
-  const [mode, setMode] = useState<Mode>("photo");
-  // Indexes of slides whose photo has finished loading; drives the skeleton.
+  // Starts on video when the stories have clips, so the visitor never sees a photo first;
+  // falls back to photo after mount for reduced motion or data saver.
+  const [mode, setMode] = useState<Mode>(() => (slides.some((s) => s.video) ? "video" : "photo"));
+  // Indexes of slides whose photo / video has loaded; drives the skeleton.
   const [loaded, setLoaded] = useState<number[]>([]);
+  const [videoReady, setVideoReady] = useState<number[]>([]);
   const toggle = useRef<HTMLDivElement>(null);
   const media = useRef<HTMLDivElement>(null);
   const [fullscreen, setFullscreen] = useState(false);
@@ -77,6 +78,18 @@ export function HeroCarousel({ slides }: { slides: HeroSlide[] }) {
   const progress = useRef<gsap.core.Tween | null>(null);
 
   const next = useCallback(() => setIndex((i) => (i + 1) % slides.length), [slides.length]);
+  const previous = useCallback(() => setIndex((i) => (i - 1 + slides.length) % slides.length), [slides.length]);
+
+  // In full screen, the keyboard arrows move between stories too.
+  useEffect(() => {
+    if (!fullscreen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "ArrowRight") next();
+      else if (e.key === "ArrowLeft") previous();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [fullscreen, next, previous]);
 
   useGSAP(
     () => {
@@ -116,7 +129,7 @@ export function HeroCarousel({ slides }: { slides: HeroSlide[] }) {
   useEffect(() => {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData === true;
-    if (!reduce && !saveData && slides.some((s) => s.video)) setMode("video");
+    if (reduce || saveData) setMode("photo");
   }, [slides]);
 
   // Sliding highlight behind the active toggle option.
@@ -156,18 +169,18 @@ export function HeroCarousel({ slides }: { slides: HeroSlide[] }) {
         className="relative aspect-[4/5] overflow-hidden bg-paper-deep md:col-span-7 [&:fullscreen]:bg-black [&:fullscreen_img]:!object-contain [&:fullscreen_video]:!object-contain"
       >
         {/* Skeleton: sweeps until the active slide's photo has really loaded, then fades out. */}
-        {slides[index].src && (
+        {(slides[index].src || slides[index].video) && (
           <div
             aria-hidden="true"
             className={`skeleton pointer-events-none absolute inset-0 transition-opacity duration-500 ${
-              loaded.includes(index) ? "opacity-0 [animation-play-state:paused]" : ""
+              (mode === "video" && slides[index].video ? videoReady : loaded).includes(index) ? "opacity-0 [animation-play-state:paused]" : ""
             }`}
           />
         )}
 
         {slides.map((s, i) => (
           <div key={s.key} data-img={i} className={`absolute inset-0 ${i === 0 ? "" : "invisible opacity-0"}`} aria-hidden={i !== index}>
-            {s.src && (
+            {s.src && !(mode === "video" && s.video) && (
               <Image
                 src={s.src}
                 alt={s.alt}
@@ -181,7 +194,13 @@ export function HeroCarousel({ slides }: { slides: HeroSlide[] }) {
               />
             )}
             {s.video && mode === "video" && (
-              <HeroVideo src={s.video.src} poster={s.video.poster} active={i === index} paused={userPaused} />
+              <HeroVideo
+                src={s.video.src}
+                poster={s.video.poster}
+                active={i === index}
+                paused={userPaused}
+                onReady={() => setVideoReady((l) => (l.includes(i) ? l : [...l, i]))}
+              />
             )}
           </div>
         ))}
@@ -213,13 +232,38 @@ export function HeroCarousel({ slides }: { slides: HeroSlide[] }) {
           </div>
         )}
 
+        {/* Previous / next story, shown in full screen */}
+        {fullscreen && slides.length > 1 && (
+          <>
+            <button
+              type="button"
+              onClick={previous}
+              aria-label="Previous cover story"
+              className="absolute top-1/2 left-4 z-10 grid size-12 -translate-y-1/2 place-items-center border border-ink/10 bg-paper/90 text-ink backdrop-blur-sm transition-colors duration-300 hover:bg-ink hover:text-paper md:left-8"
+            >
+              <ArrowLeftIcon className="size-5" />
+            </button>
+            <button
+              type="button"
+              onClick={next}
+              aria-label="Next cover story"
+              className="absolute top-1/2 right-4 z-10 grid size-12 -translate-y-1/2 place-items-center border border-ink/10 bg-paper/90 text-ink backdrop-blur-sm transition-colors duration-300 hover:bg-ink hover:text-paper md:right-8"
+            >
+              <ArrowRightIcon className="size-5" />
+            </button>
+            <p className="t-label absolute top-4 left-1/2 z-10 -translate-x-1/2 bg-paper/90 px-3 py-2 text-ink backdrop-blur-sm" aria-live="polite">
+              {slides[index].label}
+            </p>
+          </>
+        )}
+
         {/* Full screen */}
         <button
           type="button"
           onClick={toggleFullscreen}
           aria-label={fullscreen ? "Exit full screen" : "View full screen"}
           aria-pressed={fullscreen}
-          className="absolute top-4 right-4 z-10 grid size-10 place-items-center border border-ink/10 bg-paper/90 text-ink backdrop-blur-sm transition-colors duration-300 hover:bg-ink hover:text-paper"
+          className="absolute right-4 bottom-4 z-10 grid size-10 place-items-center border border-ink/10 bg-paper/90 text-ink backdrop-blur-sm transition-colors duration-300 hover:bg-ink hover:text-paper"
         >
           {fullscreen ? <CollapseIcon className="size-5" /> : <ExpandIcon className="size-5" />}
         </button>
