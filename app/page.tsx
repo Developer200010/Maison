@@ -16,14 +16,15 @@ import { formatPrice } from "@/lib/format";
 import { getProducts, getProductsByIds } from "@/lib/products";
 import type { Audience, ImageSlot } from "@/lib/types";
 
-function panel(audience: Audience, slot: ImageSlot, alt: string): CategoryPanel {
+function panel(audience: Audience, slot: ImageSlot, alt: string, tagline: string): CategoryPanel {
   return {
     href: `/${audience}`,
     name: audience,
+    tagline,
     count: getProducts(audience).length,
     src: resolveImage(slot.path),
     alt,
-    position: "center 20%",
+    position: "center 25%",
   };
 }
 
@@ -102,9 +103,9 @@ export default function HomePage() {
   ];
 
   const panels = [
-    panel("men", IMAGE_SLOTS.homeMen, "A man in a brown wool overcoat over a white shirt, on a city street"),
-    panel("women", IMAGE_SLOTS.homeWomen, "A woman in a black coat standing in a sunlit park"),
-    panel("kids", IMAGE_SLOTS.homeKids, "Two children in a sage knit and a rose knit sweater"),
+    panel("women", IMAGE_SLOTS.homeWomen, "A woman in a camel trench coat walking past a stone colonnade", "Trench coats, soft knits and pieces that last"),
+    panel("men", IMAGE_SLOTS.homeMen, "A man in a camel overcoat and sunglasses over a black hoodie", "Overcoats, easy tailoring and everyday staples"),
+    panel("kids", IMAGE_SLOTS.homeKids, "A smiling toddler in an oatmeal knit sweater on a garden path", "Cosy knits and clothes made for playing"),
   ];
 
   return (

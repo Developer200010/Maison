@@ -2,73 +2,105 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useRef } from "react";
-import gsap from "gsap";
-import { useGSAP } from "@gsap/react";
-
-gsap.registerPlugin(useGSAP);
+import { useState } from "react";
+import { ArrowRightIcon } from "../Icons";
 
 export interface CategoryPanel {
   href: string;
-  /** Lower-case audience name shown as "/men". */
+  /** Lower-case audience name, e.g. "women". */
   name: string;
+  /** One short line shown when the panel is open. */
+  tagline: string;
   count: number;
   src: string | null;
   alt: string;
   position?: string;
 }
 
+const EASE = "ease-[cubic-bezier(0.22,1,0.36,1)]";
+
 /**
- * Three full-height photo panels side by side, the name set large in the bottom-left.
- * The whole panel is the link. The photo does NOT swap on hover; instead a
- * short GSAP tween slowly zooms it, deepens the shade and lifts the type.
+ * Expanding accordion gallery. On desktop the panels sit side by side: the active one
+ * widens to show its story and button, the others fold into slim strips with a
+ * vertical label. Hovering or focusing a strip opens it. On mobile the panels stack,
+ * each fully open.
  */
 export function CategoryPanels({ panels }: { panels: CategoryPanel[] }) {
-  const scope = useRef<HTMLUListElement>(null);
-  const { contextSafe } = useGSAP({ scope });
-
-  const animate = contextSafe((panel: HTMLElement, on: boolean) => {
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const q = gsap.utils.selector(panel);
-    const base = { duration: reduce ? 0 : 0.7, ease: "power3.out", overwrite: "auto" as const };
-
-    gsap.to(q("[data-img]"), { ...base, duration: reduce ? 0 : 1.4, scale: on ? 1.06 : 1 });
-    gsap.to(q("[data-shade]"), { ...base, opacity: on ? 1 : 0 });
-    gsap.to(q("[data-copy]"), { ...base, y: on ? -8 : 0 });
-  });
+  const [active, setActive] = useState(0);
 
   return (
-    <ul ref={scope} className="grid gap-4 md:grid-cols-3 md:gap-5 xl:gap-6" data-reveal-stagger>
-      {panels.map((p) => (
-        <li key={p.href}>
-          <Link
-            href={p.href}
-            aria-label={`Shop ${p.name}, ${p.count} pieces`}
-            className="relative block h-[78vh] max-h-[880px] min-h-[520px] overflow-hidden bg-ink text-white"
-            onMouseEnter={(e) => animate(e.currentTarget, true)}
-            onMouseLeave={(e) => animate(e.currentTarget, false)}
-            onFocus={(e) => animate(e.currentTarget, true)}
-            onBlur={(e) => animate(e.currentTarget, false)}
-          >
-            <div data-img className="absolute inset-0 will-change-transform">
-              {p.src && (
-                <Image src={p.src} alt={p.alt} fill sizes="(max-width: 768px) 100vw, 34vw" className="object-cover" style={p.position ? { objectPosition: p.position } : undefined} />
-              )}
-            </div>
-            {/* Permanent scrim so the white type always reads, plus a hover-only deepening. */}
-            <div className="absolute inset-0 bg-linear-to-t from-black/70 via-black/15 to-black/5" aria-hidden="true" />
-            <div data-shade className="absolute inset-0 bg-black/20 opacity-0" aria-hidden="true" />
+    <ul className="flex flex-col gap-3 md:h-[78vh] md:max-h-[820px] md:min-h-[540px] md:flex-row" data-reveal-stagger>
+      {panels.map((p, i) => {
+        const on = i === active;
+        const label = p.name.charAt(0).toUpperCase() + p.name.slice(1);
+        const stem = label.replace(/s$/, "");
 
-            <div className="absolute inset-x-0 bottom-0 p-6 md:p-6 xl:p-10">
-              <div data-copy>
-                <p className="text-center font-sans text-4xl font-normal leading-none tracking-tight md:text-2xl lg:text-3xl xl:text-4xl 2xl:text-5xl">
-                  {p.name.replace(/s$/, "")}swear
-                </p>
+        return (
+          <li
+            key={p.href}
+            data-active={on}
+            onMouseEnter={() => setActive(i)}
+            className={`group relative h-[460px] overflow-hidden bg-ink transition-[flex-grow] duration-700 md:h-auto md:min-w-0 md:basis-0 ${EASE} ${
+              on ? "md:grow-4" : "md:grow"
+            }`}
+          >
+            <Link
+              href={p.href}
+              onFocus={() => setActive(i)}
+              aria-label={`Shop ${p.name}, ${p.count} pieces`}
+              className="absolute inset-0 block text-paper focus-visible:outline-offset-[-4px] focus-visible:outline-paper"
+            >
+              {p.src && (
+                <Image
+                  src={p.src}
+                  alt={p.alt}
+                  fill
+                  sizes="(max-width: 768px) 100vw, 60vw"
+                  className={`object-cover transition-transform duration-1000 group-hover:scale-105 ${EASE}`}
+                  style={p.position ? { objectPosition: p.position } : undefined}
+                />
+              )}
+
+              {/* Scrim: light at the top, deep at the bottom; folded strips get a little darker. */}
+              <div className="absolute inset-0 bg-linear-to-t from-black/75 via-black/15 to-black/0" aria-hidden="true" />
+              <div
+                className="absolute inset-0 hidden bg-black/35 transition-opacity duration-500 md:block md:group-data-[active=true]:opacity-0"
+                aria-hidden="true"
+              />
+
+              {/* Folded strip: vertical label (desktop only). */}
+              <div
+                className="absolute inset-0 hidden flex-col items-center justify-between py-8 transition-opacity duration-300 md:flex md:group-data-[active=true]:opacity-0"
+                aria-hidden="true"
+              >
+                <span className="t-label text-paper/70">{p.count}</span>
+                <span className="font-display text-3xl tracking-wide [writing-mode:vertical-rl] rotate-180 lg:text-4xl">
+                  {stem}
+                  <em>swear</em>
+                </span>
               </div>
-            </div>
-          </Link>
-        </li>
-      ))}
+
+              {/* Open panel: story and button. Fixed width so the text never reflows while the panel grows. */}
+              <div
+                className={`absolute inset-x-0 bottom-0 p-6 transition-all duration-500 sm:p-8 md:right-auto md:w-[440px] md:max-w-full md:translate-y-6 md:p-10 md:opacity-0 md:group-data-[active=true]:translate-y-0 md:group-data-[active=true]:opacity-100 md:group-data-[active=true]:delay-200 ${EASE}`}
+              >
+                <p className="t-label text-paper/75">
+                  {p.count} pieces
+                </p>
+                <p className="t-h1 mt-3">
+                  {stem}
+                  <em>swear</em>
+                </p>
+                <p className="mt-4 max-w-[34ch] text-base leading-relaxed text-paper/85">{p.tagline}</p>
+                <span className="t-label mt-7 inline-flex h-12 items-center gap-3 bg-paper px-6 text-ink transition-colors group-hover:bg-paper-deep">
+                  Shop {p.name}
+                  <ArrowRightIcon className={`transition-transform duration-300 group-hover:translate-x-1 ${EASE}`} />
+                </span>
+              </div>
+            </Link>
+          </li>
+        );
+      })}
     </ul>
   );
 }
