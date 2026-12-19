@@ -152,14 +152,14 @@ export function HeroCarousel({ slides }: { slides: HeroSlide[] }) {
       ref={root}
       aria-roledescription="carousel"
       aria-label="Cover stories"
-      className="frame grid gap-8 pt-8 md:grid-cols-12 md:gap-10 md:pt-12"
+      className="frame grid gap-8 pt-8 md:h-svh md:min-h-150 md:grid-cols-12 md:gap-10 md:py-8"
     >
       <h1 className="sr-only">Maison: an edited guide to clothes for women, men and kids</h1>
 
       {/* Photos, stacked; only the active one is visible. */}
       <div
         ref={media}
-        className="relative aspect-[4/5] overflow-hidden bg-paper-deep md:col-span-7 [&:fullscreen]:bg-black [&:fullscreen_img]:!object-contain [&:fullscreen_video]:!object-contain"
+        className="relative aspect-[4/5] overflow-hidden bg-paper-deep md:col-span-7 md:aspect-auto md:h-full [&:fullscreen]:bg-black [&:fullscreen_img]:!object-contain [&:fullscreen_video]:!object-contain"
       >
         {/* Skeleton: sweeps until the active slide's photo has really loaded, then fades out. */}
         {(slides[index].src || slides[index].video) && (
@@ -262,9 +262,9 @@ export function HeroCarousel({ slides }: { slides: HeroSlide[] }) {
         </button>
       </div>
 
-      <div className="flex flex-col md:col-span-5 md:py-2">
+      <div className="flex flex-col md:col-span-5 md:min-h-0 md:py-2">
         {/* Story text, stacked in one grid cell so the height never jumps. */}
-        <div className="grid flex-1">
+        <div className="grid flex-1 md:min-h-0">
           {slides.map((s, i) => (
             <div
               key={s.key}
@@ -297,7 +297,7 @@ export function HeroCarousel({ slides }: { slides: HeroSlide[] }) {
                 </div>
               </div>
               {s.look.length > 0 && (
-                <div data-line className="mt-auto hidden border-t border-rule pt-4 md:block">
+                <div data-line className="mt-auto hidden border-t border-rule pt-4 md:block [@media(min-width:768px)_and_(max-height:860px)]:hidden">
                   <p className="t-label text-stone">Shop the look</p>
                   <ul className="mt-4 grid grid-cols-3 gap-3">
                     {s.look.map((item) => (

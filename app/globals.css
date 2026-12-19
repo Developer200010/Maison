@@ -220,6 +220,15 @@ body {
   outline-offset: 2px;
 }
 
+/* Newsletter field: stop browser autofill from painting the input blue. */
+.letter-input:-webkit-autofill,
+.letter-input:-webkit-autofill:hover,
+.letter-input:-webkit-autofill:focus {
+  -webkit-box-shadow: 0 0 0 1000px var(--color-paper) inset;
+  -webkit-text-fill-color: var(--color-ink);
+  caret-color: var(--color-ink);
+}
+
 /* Underline that appears instantly on hover — no transition. */
 @utility link-rule {
   text-decoration-line: underline;

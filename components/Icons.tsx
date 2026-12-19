@@ -155,6 +155,48 @@ export function CheckIcon(props: IconProps) {
   );
 }
 
+export function MailIcon(props: IconProps) {
+  return (
+    <Svg {...props}>
+      <path d="M3.5 5.5h17v13h-17zM3.5 6l8.5 7 8.5-7" />
+    </Svg>
+  );
+}
+
+export function UsersIcon(props: IconProps) {
+  return (
+    <Svg {...props}>
+      <circle cx="9" cy="8" r="3.25" />
+      <path d="M3 19.5c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5M15.5 4.9a3.25 3.25 0 0 1 0 6.2M17.5 14.3c2 .7 3.5 2.6 3.5 5.2" />
+    </Svg>
+  );
+}
+
+export function SparkleIcon(props: IconProps) {
+  return (
+    <Svg {...props}>
+      <path d="M12 3.5l1.8 6.7 6.7 1.8-6.7 1.8L12 20.5l-1.8-6.7L3.5 12l6.7-1.8z" />
+    </Svg>
+  );
+}
+
+export function HangerIcon(props: IconProps) {
+  return (
+    <Svg {...props}>
+      <path d="M10.25 5.75A1.75 1.75 0 1 1 12 7.5V9M12 9l-8.5 7.5h17z" />
+    </Svg>
+  );
+}
+
+export function TagIcon(props: IconProps) {
+  return (
+    <Svg {...props}>
+      <path d="M3.5 12.5V4h8.5l8.5 8.5-8 8z" />
+      <circle cx="8" cy="8" r="1.25" />
+    </Svg>
+  );
+}
+
 /**
  * The AI stylist mark: a ring of coloured dots. The only colour in the UI chrome,
  * kept deliberately so the assistant is easy to find.

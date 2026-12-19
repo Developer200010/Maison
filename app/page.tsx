@@ -162,7 +162,7 @@ export default function HomePage() {
       </section>
 
       <div data-reveal>
-        <NewsletterSignup />
+        <NewsletterSignup image={resolveImage("/images/about/retailer")} />
       </div>
     </HomeMotion>
   );

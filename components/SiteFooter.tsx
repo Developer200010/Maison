@@ -23,6 +23,12 @@ export function SiteFooter() {
               An edited guide to clothes worth buying. We don&apos;t sell anything ourselves: every piece links to
               the retailer that does, and we may earn a commission when you buy.
             </p>
+            <Link
+              href="/#community"
+              className="t-label relative z-10 mt-8 inline-flex h-12 items-center border border-paper bg-paper px-6 text-ink transition-colors hover:bg-paper-deep focus-visible:outline-paper"
+            >
+              Join our community
+            </Link>
           </div>
           <nav aria-label="Footer" className="grid grid-cols-2 gap-8 sm:grid-cols-3 md:col-span-8 md:grid-cols-5">
             {GROUPS.map((g) => (
