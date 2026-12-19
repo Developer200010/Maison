@@ -50,7 +50,7 @@ export function EditorialRow({ stories }: { stories: EditorialCardData[] }) {
               <span className="absolute inset-0 bg-linear-to-t from-black/75 via-black/20 to-transparent" aria-hidden="true" />
               <span className="absolute inset-x-0 bottom-0 p-6 md:p-8">
                 <span className="t-label block text-white/75">{s.kicker}</span>
-                <span className="mt-3 block max-w-[18ch] font-display text-[1.75rem] leading-[1.15] lg:text-[2rem]">
+                <span title={s.title} className="t-h2 mt-3 block truncate">
                   {s.title}
                 </span>
                 <span className="mt-5 inline-flex items-center gap-2 text-sm font-medium">

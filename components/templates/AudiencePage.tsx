@@ -34,7 +34,7 @@ export function AudiencePage({ audience }: { audience: Audience }) {
       </div>
 
       <header className="frame grid gap-8 pb-10 pt-8 md:grid-cols-12 md:items-end md:pb-14">
-        <div className="md:col-span-6">
+        <div className="min-w-0 md:col-span-6">
           <h1 className="t-display">{meta.title}</h1>
         </div>
         <div className="md:col-span-5 md:col-start-8">

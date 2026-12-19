@@ -4,7 +4,7 @@ export default function NotFound() {
   return (
     <section className="frame grid gap-10 py-24 md:grid-cols-12 md:py-36">
       <p className="t-label text-ink md:col-span-3">Coming in a later issue</p>
-      <div className="md:col-span-8">
+      <div className="min-w-0 md:col-span-8">
         <h1 className="t-display">
           Not on <em>this</em> page.
         </h1>

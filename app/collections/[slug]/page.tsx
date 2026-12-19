@@ -33,7 +33,7 @@ export default async function CollectionPage({ params }: PageProps<"/collections
       </div>
 
       <header className="frame grid gap-8 pb-10 pt-8 md:grid-cols-12 md:items-end">
-        <div className="md:col-span-8">
+        <div className="min-w-0 md:col-span-8">
           <h1 className="t-display">{c.title}</h1>
           <p className="mt-6 max-w-[56ch] text-lg leading-relaxed text-ink-soft">{c.intro}</p>
         </div>

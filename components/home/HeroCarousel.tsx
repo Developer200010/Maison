@@ -191,7 +191,8 @@ export function HeroCarousel({ slides }: { slides: HeroSlide[] }) {
                 src={s.video.src}
                 poster={s.video.poster}
                 active={i === index}
-                paused={userPaused}
+                // Pausing stops the carousel, not the clip: the visitor pauses to watch it.
+                paused={false}
                 onReady={() => setVideoReady((l) => (l.includes(i) ? l : [...l, i]))}
               />
             )}
@@ -250,16 +251,49 @@ export function HeroCarousel({ slides }: { slides: HeroSlide[] }) {
           </>
         )}
 
-        {/* Full screen */}
-        <button
-          type="button"
-          onClick={toggleFullscreen}
-          aria-label={fullscreen ? "Exit full screen" : "View full screen"}
-          aria-pressed={fullscreen}
-          className="absolute right-4 bottom-4 z-10 grid size-10 place-items-center border border-ink/10 bg-paper/90 text-ink backdrop-blur-sm transition-colors duration-300 hover:bg-ink hover:text-paper"
-        >
-          {fullscreen ? <CollapseIcon className="size-5" /> : <ExpandIcon className="size-5" />}
-        </button>
+        <div className="absolute right-4 bottom-4 z-10 flex items-stretch gap-2">
+          {/* Pause / play the carousel. When paused it turns solid black so it's obvious. */}
+          {slides.length > 1 && (
+            <button
+              type="button"
+              onClick={() => setUserPaused((p) => !p)}
+              aria-pressed={userPaused}
+              aria-label={userPaused ? "Resume cover stories" : "Pause cover stories"}
+              className={`t-label inline-flex h-10 items-center gap-2 border px-3 backdrop-blur-sm transition-colors duration-300 ${
+                userPaused
+                  ? "border-ink bg-ink text-paper hover:bg-ink-soft"
+                  : "border-ink/10 bg-paper/90 text-ink hover:bg-ink hover:text-paper"
+              }`}
+            >
+              {userPaused ? (
+                <>
+                  <span className="relative flex size-2" aria-hidden="true">
+                    <span className="absolute inset-0 animate-ping rounded-full bg-paper opacity-75" />
+                    <span className="relative size-2 rounded-full bg-paper" />
+                  </span>
+                  <span className="hidden sm:inline">Paused</span>
+                  <PlayIcon className="size-4" />
+                </>
+              ) : (
+                <>
+                  <PauseIcon className="size-4" />
+                  <span className="hidden sm:inline">Pause</span>
+                </>
+              )}
+            </button>
+          )}
+
+          {/* Full screen */}
+          <button
+            type="button"
+            onClick={toggleFullscreen}
+            aria-label={fullscreen ? "Exit full screen" : "View full screen"}
+            aria-pressed={fullscreen}
+            className="grid size-10 place-items-center border border-ink/10 bg-paper/90 text-ink backdrop-blur-sm transition-colors duration-300 hover:bg-ink hover:text-paper"
+          >
+            {fullscreen ? <CollapseIcon className="size-5" /> : <ExpandIcon className="size-5" />}
+          </button>
+        </div>
       </div>
 
       <div className="flex flex-col md:col-span-5 md:min-h-0 md:py-2">
@@ -275,14 +309,14 @@ export function HeroCarousel({ slides }: { slides: HeroSlide[] }) {
               inert={i !== index}
               className={`flex flex-col [grid-area:1/1] ${i === 0 ? "" : "invisible opacity-0"}`}
             >
-              <p data-line className="t-label text-stone">
-                <span className="text-ink">The Cover Story</span> · {s.kicker}
-              </p>
-              <div className="mt-6 md:mt-10">
-                <h2 data-line className="t-display">
-                  {s.title[0]}
-                  <br />
-                  <em>{s.title[1]}</em>
+              {/* Centred in the space above "Shop the look", so the column has no dead gap. */}
+              <div className="md:my-auto md:py-8">
+                {/* One line at every width: the size scales with the viewport and never wraps. */}
+                <h2
+                  data-line
+                  className="font-hero text-[clamp(2.25rem,4.2vw,4.25rem)] leading-none font-medium tracking-[-0.01em] whitespace-nowrap"
+                >
+                  {s.title[0]} <em>{s.title[1]}</em>
                 </h2>
                 <p data-line className="mt-8 max-w-[36ch] text-lg leading-relaxed text-ink-soft">
                   {s.copy}
@@ -297,7 +331,7 @@ export function HeroCarousel({ slides }: { slides: HeroSlide[] }) {
                 </div>
               </div>
               {s.look.length > 0 && (
-                <div data-line className="mt-auto hidden border-t border-rule pt-4 md:block [@media(min-width:768px)_and_(max-height:860px)]:hidden">
+                <div data-line className="hidden border-t border-rule pt-4 md:block [@media(min-width:768px)_and_(max-height:860px)]:hidden">
                   <p className="t-label text-stone">Shop the look</p>
                   <ul className="mt-4 grid grid-cols-3 gap-3">
                     {s.look.map((item) => (

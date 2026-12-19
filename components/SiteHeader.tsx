@@ -34,7 +34,7 @@ export function SiteHeader() {
           <MobileNavigation />
         </div>
 
-        <Link href="/" className="font-display text-[2rem] leading-none tracking-[0.18em] md:text-[2.75rem]" aria-label="Maison home">
+        <Link href="/" className="font-logo text-[2rem] leading-none tracking-[0.18em] md:text-[2.75rem]" aria-label="Maison home">
           MAISON
         </Link>
 

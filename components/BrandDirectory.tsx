@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { useMemo, useState } from "react";
 import { BrandCard, type BrandCardData } from "./BrandCard";
 import type { Audience } from "@/lib/types";
@@ -12,7 +11,7 @@ const FILTERS: { value: Audience | "all"; label: string }[] = [
   { value: "kids", label: "Kids" },
 ];
 
-/** Search + audience filter over the brand cards, then an A–Z index of the same results. */
+/** Search + audience filter over the brand cards. */
 export function BrandDirectory({ brands }: { brands: BrandCardData[] }) {
   const [query, setQuery] = useState("");
   const [audience, setAudience] = useState<Audience | "all">("all");
@@ -25,15 +24,6 @@ export function BrandDirectory({ brands }: { brands: BrandCardData[] }) {
         (!q || b.name.toLowerCase().includes(q) || b.focus.toLowerCase().includes(q)),
     );
   }, [brands, query, audience]);
-
-  const index = useMemo(() => {
-    const groups = new Map<string, BrandCardData[]>();
-    for (const b of [...results].sort((a, z) => a.name.localeCompare(z.name))) {
-      const letter = b.name[0].toUpperCase();
-      groups.set(letter, [...(groups.get(letter) ?? []), b]);
-    }
-    return [...groups];
-  }, [results]);
 
   const reset = () => {
     setQuery("");
@@ -83,35 +73,13 @@ export function BrandDirectory({ brands }: { brands: BrandCardData[] }) {
           </button>
         </div>
       ) : (
-        <>
-          <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {results.map((b) => (
-              <li key={b.slug}>
-                <BrandCard brand={b} sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" />
-              </li>
-            ))}
-          </ul>
-
-          <section className="mt-24" aria-labelledby="az-title">
-            <h2 id="az-title" className="t-h2 mb-8 border-t border-ink pt-4">
-              A to Z
-            </h2>
-            <dl className="grid gap-x-10 sm:grid-cols-2 lg:grid-cols-4">
-              {index.map(([letter, list]) => (
-                <div key={letter} className="mb-8 break-inside-avoid">
-                  <dt className="t-label border-b border-ink pb-2 text-ink">{letter}</dt>
-                  {list.map((b) => (
-                    <dd key={b.slug} className="border-b border-rule">
-                      <Link href={`/brands/${b.slug}`} className="block py-3 font-display text-2xl hover:italic">
-                        {b.name}
-                      </Link>
-                    </dd>
-                  ))}
-                </div>
-              ))}
-            </dl>
-          </section>
-        </>
+        <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {results.map((b) => (
+            <li key={b.slug}>
+              <BrandCard brand={b} sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" />
+            </li>
+          ))}
+        </ul>
       )}
     </>
   );

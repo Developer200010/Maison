@@ -18,7 +18,7 @@ export function SiteFooter() {
       <div className="frame pt-16 md:pt-24">
         <div className="grid gap-12 md:grid-cols-12">
           <div className="md:col-span-4">
-            <p className="font-display text-5xl tracking-[0.18em]">MAISON</p>
+            <p className="font-logo text-5xl tracking-[0.18em]">MAISON</p>
             <p className="mt-6 max-w-[38ch] text-sm leading-relaxed text-paper/70">
               An edited guide to clothes worth buying. We don&apos;t sell anything ourselves: every piece links to
               the retailer that does, and we may earn a commission when you buy.

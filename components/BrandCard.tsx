@@ -52,7 +52,7 @@ export function BrandCard({ brand, sizes, hidden }: Props) {
       <ImageSlot src={brand.src} hoverSrc={brand.hover} alt="" ratio="4 / 5" sizes={sizes} label={`brand ${brand.slug}`} hoverGroup="card" />
       <span className="pointer-events-none absolute inset-0 bg-black/25 group-hover/card:bg-black/35" aria-hidden="true" />
       <span className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center p-6 text-center text-white">
-        <span className={`leading-none ${WORDMARK_SIZE[brand.wordmark]} ${WORDMARK_CLASS[brand.wordmark]}`}>{brand.name}</span>
+        <span title={brand.name} className={`block max-w-full truncate leading-tight ${WORDMARK_SIZE[brand.wordmark]} ${WORDMARK_CLASS[brand.wordmark]}`}>{brand.name}</span>
       </span>
       <span className="t-label pointer-events-none absolute inset-x-0 bottom-0 p-4 text-center text-white">{brand.focus}</span>
     </Link>

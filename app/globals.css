@@ -14,8 +14,11 @@
   --color-stone: #6b6b6b; /* 5.3:1 on white — passes WCAG AA for text */
   --color-rule: #e0e0e0;
 
-  --font-display: var(--font-bodoni), "Didot", "Times New Roman", serif;
+  /* Every heading on the site uses one face: Cormorant Garamond. Bodoni is kept only for the MAISON wordmark. */
+  --font-display: var(--font-cormorant), "Cormorant Garamond", Garamond, serif;
+  --font-logo: var(--font-bodoni), "Didot", "Times New Roman", serif;
   --font-sans: var(--font-instrument), "Helvetica Neue", Arial, sans-serif;
+  --font-hero: var(--font-cormorant), "Cormorant Garamond", Garamond, serif;
 }
 
 html {
@@ -61,37 +64,47 @@ body {
 }
 
 /* ------------------------------------------------------------------
-   Type scale — six steps, nothing else.
+   Type scale — six steps, nothing else. All headings: Cormorant 500.
+   t-display is the page title: always one line, "…" if it can't fit.
 ------------------------------------------------------------------- */
 @utility t-display {
   font-family: var(--font-display);
-  font-size: clamp(3.25rem, 7.6vw, 7.5rem);
-  line-height: 0.92;
-  letter-spacing: -0.025em;
-  font-weight: 400;
+  font-size: clamp(2.75rem, 6vw, 6rem);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  padding-bottom: 0.08em; /* room for descenders (g, y, p) inside the clipped box */
 }
 
 @utility t-h1 {
   font-family: var(--font-display);
-  font-size: clamp(2.5rem, 5vw, 4.5rem);
-  line-height: 0.98;
-  letter-spacing: -0.02em;
-  font-weight: 400;
+  font-size: clamp(2.25rem, 4vw, 3.75rem);
+  line-height: 1.05;
+  letter-spacing: -0.015em;
+  font-weight: 500;
 }
 
 @utility t-h2 {
   font-family: var(--font-display);
-  font-size: clamp(1.75rem, 3vw, 2.5rem);
-  line-height: 1.05;
+  font-size: clamp(1.75rem, 2.8vw, 2.75rem);
+  line-height: 1.1;
   letter-spacing: -0.01em;
-  font-weight: 400;
+  font-weight: 500;
 }
 
 @utility t-h3 {
   font-family: var(--font-display);
-  font-size: 1.375rem;
+  font-size: 1.5rem;
   line-height: 1.2;
-  font-weight: 400;
+  font-weight: 500;
+}
+
+/* MAISON wordmark only. */
+@utility font-logo {
+  font-family: var(--font-logo);
 }
 
 @utility t-body {
