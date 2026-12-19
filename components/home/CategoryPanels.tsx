@@ -3,7 +3,6 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
-import { ArrowRightIcon } from "../Icons";
 
 export interface CategoryPanel {
   href: string;
@@ -84,17 +83,19 @@ export function CategoryPanels({ panels }: { panels: CategoryPanel[] }) {
               <div
                 className={`absolute inset-x-0 bottom-0 p-6 transition-all duration-500 sm:p-8 md:right-auto md:w-[440px] md:max-w-full md:translate-y-6 md:p-10 md:opacity-0 md:group-data-[active=true]:translate-y-0 md:group-data-[active=true]:opacity-100 md:group-data-[active=true]:delay-200 ${EASE}`}
               >
-                <p className="t-label text-paper/75">
-                  {p.count} pieces
-                </p>
-                <p className="t-h1 mt-3">
+                <p className="t-h1">
                   {stem}
                   <em>swear</em>
                 </p>
-                <p className="mt-4 max-w-[34ch] text-base leading-relaxed text-paper/85">{p.tagline}</p>
-                <span className="t-label mt-7 inline-flex h-12 items-center gap-3 bg-paper px-6 text-ink transition-colors group-hover:bg-paper-deep">
-                  Shop {p.name}
-                  <ArrowRightIcon className={`transition-transform duration-300 group-hover:translate-x-1 ${EASE}`} />
+                {/* Liquid-glass button: frosted, translucent, with a soft top highlight. */}
+                <span
+                  className={`t-label relative mt-6 inline-flex h-12 items-center overflow-hidden rounded-[5px] border border-white/35 bg-white/15 px-8 text-paper shadow-[inset_0_1px_0_rgba(255,255,255,0.45),inset_0_-1px_0_rgba(255,255,255,0.1),0_8px_24px_rgba(0,0,0,0.25)] backdrop-blur-md backdrop-saturate-150 transition-all duration-500 group-hover:border-white/60 group-hover:bg-white/25 ${EASE}`}
+                >
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-x-0 top-0 h-1/2 bg-linear-to-b from-white/25 to-transparent"
+                  />
+                  <span className="relative">Explore</span>
                 </span>
               </div>
             </Link>

@@ -15,7 +15,7 @@ import type { ImageSlot } from "./types";
  * - home/hero 5822887 · home/hero-men 18726867 · home/hero-kids 6334321
  * - videos/hero-*.mp4 (Pexels videos, cropped to 4:5, 1080x1350 from 4K sources, no audio):
  *   women 3888260, men 6766764, kids 34104734
- * - home/category-women 30056441 · category-men 15396621 · category-kids 7671255
+ * - home/category-women 30056441 · category-men 15396621 · category-kids 12054101
  * - home/edit 19354496 (bags editorial cover) · home/look 10057714 (unused)
  * - women/banner 5822881 · men/banner 9464628 · kids/banner 6334328
  * - brands/{slug}-1/-2: atelier-nord 5822889/90, hollis 10057711/21, maren-and-co 18904209/11,

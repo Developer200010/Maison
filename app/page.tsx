@@ -105,7 +105,7 @@ export default function HomePage() {
   const panels = [
     panel("women", IMAGE_SLOTS.homeWomen, "A woman in a camel trench coat walking past a stone colonnade", "Trench coats, soft knits and pieces that last"),
     panel("men", IMAGE_SLOTS.homeMen, "A man in a camel overcoat and sunglasses over a black hoodie", "Overcoats, easy tailoring and everyday staples"),
-    panel("kids", IMAGE_SLOTS.homeKids, "A smiling toddler in an oatmeal knit sweater on a garden path", "Cosy knits and clothes made for playing"),
+    panel("kids", IMAGE_SLOTS.homeKids, "A little girl in a navy wool coat and pink knit bonnet under blossoming trees", "Cosy knits and clothes made for playing"),
   ];
 
   return (
@@ -116,7 +116,7 @@ export default function HomePage() {
       </div>
 
       {/* ── Shop by category: three tall panels ─────────── */}
-      <section className="frame mt-24 md:mt-36" aria-labelledby="cat-title">
+      <section className="frame mt-12 md:mt-36" aria-labelledby="cat-title">
         <div data-reveal>
           <SectionHeading title="Shop by category" id="cat-title" />
         </div>

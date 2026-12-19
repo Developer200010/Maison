@@ -278,7 +278,7 @@ export function HeroCarousel({ slides }: { slides: HeroSlide[] }) {
               <p data-line className="t-label text-stone">
                 <span className="text-ink">The Cover Story</span> · {s.kicker}
               </p>
-              <div className="mt-10">
+              <div className="mt-6 md:mt-10">
                 <h2 data-line className="t-display">
                   {s.title[0]}
                   <br />
@@ -287,11 +287,11 @@ export function HeroCarousel({ slides }: { slides: HeroSlide[] }) {
                 <p data-line className="mt-8 max-w-[36ch] text-lg leading-relaxed text-ink-soft">
                   {s.copy}
                 </p>
-                <div data-line className="mt-10 flex flex-wrap gap-3">
-                  <Link href={s.primary.href} className="btn">
+                <div data-line className="mt-8 grid grid-cols-2 gap-3 md:mt-10 md:flex md:flex-wrap">
+                  <Link href={s.primary.href} className="btn px-3 text-center whitespace-nowrap sm:px-8">
                     {s.primary.label}
                   </Link>
-                  <Link href={s.secondary.href} className="btn-outline">
+                  <Link href={s.secondary.href} className="btn-outline px-3 text-center whitespace-nowrap sm:px-8">
                     {s.secondary.label}
                   </Link>
                 </div>
