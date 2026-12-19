@@ -314,8 +314,10 @@ export function HeroCarousel({ slides }: { slides: HeroSlide[] }) {
                               />
                             )}
                           </span>
-                          <span className="t-label mt-2 block truncate text-stone group-hover:text-ink">{item.brand}</span>
-                          <span className="mt-0.5 block text-sm">{item.price}</span>
+                          <span className="mt-2 flex items-baseline justify-between gap-2">
+                            <span className="t-label min-w-0 truncate text-stone group-hover:text-ink">{item.brand}</span>
+                            <span className="shrink-0 text-sm">{item.price}</span>
+                          </span>
                         </Link>
                       </li>
                     ))}
