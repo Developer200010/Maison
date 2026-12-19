@@ -43,9 +43,8 @@ type Mode = "photo" | "video";
 export function HeroCarousel({ slides }: { slides: HeroSlide[] }) {
   const [index, setIndex] = useState(0);
   const [userPaused, setUserPaused] = useState(false);
-  // Starts on video when the stories have clips, so the visitor never sees a photo first;
-  // falls back to photo after mount for reduced motion or data saver.
-  const [mode, setMode] = useState<Mode>(() => (slides.some((s) => s.video) ? "video" : "photo"));
+  // Photo is the default; videos are only downloaded once the visitor picks Video.
+  const [mode, setMode] = useState<Mode>("photo");
   // Indexes of slides whose photo / video has loaded; drives the skeleton.
   const [loaded, setLoaded] = useState<number[]>([]);
   const [videoReady, setVideoReady] = useState<number[]>([]);
@@ -125,12 +124,6 @@ export function HeroCarousel({ slides }: { slides: HeroSlide[] }) {
     },
     { scope: root, dependencies: [index] },
   );
-
-  useEffect(() => {
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData === true;
-    if (reduce || saveData) setMode("photo");
-  }, [slides]);
 
   // Sliding highlight behind the active toggle option.
   useGSAP(

@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState, type ReactNode } from "react";
+import { useId, useMemo, useState, type ReactNode } from "react";
 import type { Audience, Product } from "@/lib/types";
 import { formatPrice } from "@/lib/format";
 import { CloseIcon } from "./Icons";
@@ -121,8 +121,7 @@ export function CatalogBrowser({ products }: { products: Product[] }) {
 
   const filterPanel = (
     <div className="divide-y divide-rule border-y border-rule">
-      <details open className="group py-4">
-        <Summary>Price</Summary>
+      <FilterSection title="Price" defaultOpen>
         <div className="pt-4">
           <div className="flex justify-between text-sm tabular-nums">
             <span>{formatPrice(price[0])}</span>
@@ -130,16 +129,20 @@ export function CatalogBrowser({ products }: { products: Product[] }) {
           </div>
           <PriceRange bounds={bounds} value={price} onChange={(v) => { setPrice(v); reset(); }} />
         </div>
-      </details>
+      </FilterSection>
       {FACETS.map(({ key, title }) => {
         const opts = options[key];
         if (opts.length === 0 || (key === "audience" && opts.length < 2)) return null;
         return (
-          <details key={key} className="group py-4">
-            <Summary>
-              {title}
-              {selected[key].length > 0 && <span className="ml-1 text-stone">({selected[key].length})</span>}
-            </Summary>
+          <FilterSection
+            key={key}
+            title={
+              <>
+                {title}
+                {selected[key].length > 0 && <span className="ml-1 text-stone">({selected[key].length})</span>}
+              </>
+            }
+          >
             <fieldset className="pt-3">
               <legend className="sr-only">{title}</legend>
               {/* Padding keeps the checkbox edges and focus ring inside the scroll area's clip box. */}
@@ -155,7 +158,7 @@ export function CatalogBrowser({ products }: { products: Product[] }) {
                 ))}
               </ul>
             </fieldset>
-          </details>
+          </FilterSection>
         );
       })}
     </div>
@@ -306,14 +309,57 @@ export function CatalogBrowser({ products }: { products: Product[] }) {
   );
 }
 
-function Summary({ children }: { children: ReactNode }) {
+/**
+ * One filter group. The panel animates its row height from 0fr to 1fr (a pure CSS
+ * transition, so it always eases to the content's real height), the options fade and
+ * slide down, and the chevron turns.
+ */
+function FilterSection({ title, defaultOpen = false, children }: { title: ReactNode; defaultOpen?: boolean; children: ReactNode }) {
+  const [open, setOpen] = useState(defaultOpen);
+  const id = useId();
+
   return (
-    <summary className="flex cursor-pointer list-none items-center justify-between text-[0.9375rem] [&::-webkit-details-marker]:hidden">
-      <span>{children}</span>
-      <svg className="group-open:rotate-180" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-        <path d="m6 9 6 6 6-6" />
-      </svg>
-    </summary>
+    <div className="py-4">
+      <button
+        type="button"
+        id={`${id}-btn`}
+        aria-expanded={open}
+        aria-controls={`${id}-panel`}
+        onClick={() => setOpen((o) => !o)}
+        className="flex w-full items-center justify-between text-left text-[0.9375rem]"
+      >
+        <span>{title}</span>
+        <svg
+          className={`transition-transform duration-500 ease-[cubic-bezier(0.65,0,0.35,1)] ${open ? "rotate-180" : ""}`}
+          width="14"
+          height="14"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+          aria-hidden="true"
+        >
+          <path d="m6 9 6 6 6-6" />
+        </svg>
+      </button>
+      <div
+        id={`${id}-panel`}
+        role="region"
+        aria-labelledby={`${id}-btn`}
+        inert={!open}
+        className={`grid transition-[grid-template-rows] duration-500 ease-[cubic-bezier(0.65,0,0.35,1)] ${open ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`}
+      >
+        <div className="min-h-0 overflow-hidden">
+          <div
+            className={`transition-[opacity,translate] duration-500 ease-out ${
+              open ? "translate-y-0 opacity-100 delay-100" : "-translate-y-2 opacity-0"
+            }`}
+          >
+            {children}
+          </div>
+        </div>
+      </div>
+    </div>
   );
 }
 
