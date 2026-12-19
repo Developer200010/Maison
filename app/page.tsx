@@ -111,9 +111,10 @@ export default function HomePage() {
   return (
     <HomeMotion>
       {/* ── Cover: rotating stories for women, men and kids ── */}
-      <div data-reveal>
-        <HeroCarousel slides={slides} />
-      </div>
+      {/* Not wrapped in data-reveal: the cover is above the fold and must paint with the HTML,
+          not wait for JavaScript to load and fade it in. */}
+      <HeroCarousel slides={slides} />
+
 
       {/* ── Shop by category: three tall panels ─────────── */}
       <section className="frame mt-12 md:mt-36" aria-labelledby="cat-title">

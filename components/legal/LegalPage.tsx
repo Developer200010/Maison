@@ -62,7 +62,7 @@ export function LegalPage({
                 <h2 id={`${s.id}-title`} className="t-h2">
                   {s.title}
                 </h2>
-                <div className="mt-5 max-w-[68ch] space-y-4 text-[1.0625rem] leading-[1.75] text-ink-soft [&_a]:text-ink [&_a]:underline [&_a]:underline-offset-4 [&_h3]:pt-2 [&_h3]:font-medium [&_h3]:text-ink [&_li]:pl-1 [&_strong]:font-medium [&_strong]:text-ink [&_table]:w-full [&_table]:text-left [&_table]:text-sm [&_td]:border-t [&_td]:border-rule [&_td]:py-3 [&_td]:pr-4 [&_td]:align-top [&_th]:pb-2 [&_th]:pr-4 [&_th]:font-medium [&_th]:text-ink [&_ul]:list-disc [&_ul]:space-y-2 [&_ul]:pl-5">
+                <div className="mt-5 max-w-[68ch] space-y-4 text-[1.0625rem] leading-[1.75] text-ink-soft [&_a]:text-ink [&_a]:underline [&_a]:underline-offset-4 [&_h3]:pt-2 [&_h3]:font-display [&_h3]:text-[1.375rem] [&_h3]:leading-snug [&_h3]:font-medium [&_h3]:text-ink [&_li]:pl-1 [&_strong]:font-medium [&_strong]:text-ink [&_table]:w-full [&_table]:text-left [&_table]:text-sm [&_td]:border-t [&_td]:border-rule [&_td]:py-3 [&_td]:pr-4 [&_td]:align-top [&_th]:pb-2 [&_th]:pr-4 [&_th]:font-medium [&_th]:text-ink [&_ul]:list-disc [&_ul]:space-y-2 [&_ul]:pl-5">
                   {s.body}
                 </div>
               </section>
